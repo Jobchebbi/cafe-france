@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Café France - Achetez les meilleurs cafés français en ligne. Livraison rapide et gratuite dès 30€.">
+  <title>Café France | Torréfaction artisanale française</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+
+  <header class="header" role="banner">
+    <div class="header__inner container">
+      <a href="/" class="header__logo" aria-label="Café France - Accueil">
+        <span class="header__logo-icon" aria-hidden="true">&#9749;</span>
+        <span class="header__logo-text">Café <strong>France</strong></span>
+      </a>
+
+      <button class="header__cart-btn" id="cartToggle" aria-expanded="false" aria-controls="cartDrawer" aria-label="Panier">
+        <span class="header__cart-icon" aria-hidden="true">&#128722;</span>
+        <span class="header__cart-count" id="cartCount" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__bg"></div>
+      <div class="hero__content container">
+        <h1 class="hero__title" id="hero-title">Le meilleur café <br><span class="hero__highlight">directement chez vous</span></h1>
+        <p class="hero__subtitle">Torréfaction artisanale française. Fraîcheur garantie. Livraison offerte dès 30&euro;.</p>
+        <a href="#products" class="btn btn--primary btn--lg">Découvrir nos cafés</a>
+      </div>
+    </section>
+
+    <section class="features container" aria-label="Nos engagements">
+      <div class="features__grid">
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true">&#127792;</span>
+          <h2 class="feature-card__title">Torréfaction artisanale</h2>
+          <p class="feature-card__desc">Petits lots torréfiés à la commande pour une fraîcheur optimale.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true">&#127758;</span>
+          <h2 class="feature-card__title">Commerce équitable</h2>
+          <p class="feature-card__desc">100% de nos grains proviennent du commerce équitable certifié.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true">&#128230;</span>
+          <h2 class="feature-card__title">Livraison rapide</h2>
+          <p class="feature-card__desc">Expédié sous 24h. Gratuit dès 30&euro; d'achat en France métropolitaine.</p>
+        </article>
+        <article class="feature-card">
+          <span class="feature-card__icon" aria-hidden="true">&#127860;</span>
+          <h2 class="feature-card__title">Satisfaction garantie</h2>
+          <p class="feature-card__desc">Si vous n'aimez pas, on vous rembourse. Simple et sans risque.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="products container" id="products" aria-labelledby="products-title">
+      <h2 class="section-title" id="products-title">Nos cafés</h2>
+      <p class="section-subtitle">Sélectionnez vos cafés préférés parmi notre gamme artisanale.</p>
+
+      <div class="products__grid" id="productsGrid" role="list">
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Votre panier" inert>
+    <div class="cart-drawer__overlay" id="cartOverlay" tabindex="-1"></div>
+    <div class="cart-drawer__panel">
+      <div class="cart-drawer__header">
+        <h2 class="cart-drawer__title">Votre panier</h2>
+        <button class="cart-drawer__close" id="cartClose" aria-label="Fermer le panier">&times;</button>
+      </div>
+
+      <div class="cart-drawer__body" id="cartBody">
+        <div class="cart-drawer__empty" id="cartEmpty">
+          <span class="cart-drawer__empty-icon" aria-hidden="true">&#128722;</span>
+          <p>Votre panier est vide</p>
+          <a href="#products" class="btn btn--outline" id="cartEmptyShop">Découvrir nos cafés</a>
+        </div>
+        <ul class="cart-drawer__items" id="cartItems" role="list"></ul>
+      </div>
+
+      <div class="cart-drawer__footer" id="cartFooter">
+        <div class="cart-drawer__subtotal">
+          <span>Sous-total</span>
+          <span id="cartSubtotal" aria-live="polite">0,00 &euro;</span>
+        </div>
+        <p class="cart-drawer__shipping-note" id="shippingNote">Livraison offerte</p>
+
+        <div class="cart-drawer__payments">
+          <button class="payment-btn payment-btn--gpay" id="googlePayBtn" type="button" aria-label="Payer avec Google Pay">
+            <svg viewBox="0 0 272 92" aria-hidden="true" focusable="false">
+              <path fill="#4285F4" d="M118.3 43.5c0-3.1-.3-6.1-.8-9H87.8v17.1h17.2c-.7 4.6-3.6 8.5-7.8 11.1v9.2h12.6c7.4-6.8 11.7-16.8 11.7-28.4z"/>
+              <path fill="#34A853" d="M87.8 74.3c10.6 0 19.5-3.5 26-9.5l-12.6-9.2c-3.5 2.4-8 3.8-13.4 3.8-10.3 0-19-7-22.1-16.4H52.7v9.5c6.5 13 19.9 21.8 35.1 21.8z"/>
+              <path fill="#FBBC05" d="M65.7 43.1c-1.7-5-1.7-10.4 0-15.4v-9.5H52.7c-5.8 11.5-5.8 25 0 36.5l13-11.6z"/>
+              <path fill="#EA4335" d="M87.8 28.7c5.3-.1 10.3 2 14.1 5.8l10.6-10.6C107.1 18 97.8 14 87.8 14c-15.2 0-28.6 8.8-35.1 21.8l13 11.6c3.1-9.4 11.8-16.4 22.1-16.4z"/>
+              <path fill="#FFF" d="M201.3 24.6h-15.4v11.5h15.4V24.6zM201.3 42.3h-15.4v11.5h15.4V42.3z"/>
+              <path fill="#FFF" d="M185.9 24.6h-15.4v11.5h15.4V24.6zM185.9 42.3h-15.4v11.5h15.4V42.3zM170.5 42.3h-15.4v11.5h15.4V42.3z"/>
+              <path fill="#FFF" d="M155.1 42.3h-15.4v11.5h15.4V42.3zM139.7 42.3h-15.4v11.5h15.4V42.3zM170.5 60.1h-15.4v11.5h15.4V60.1zM155.1 60.1h-15.4v11.5h15.4V60.1zM139.7 60.1h-15.4v11.5h15.4V60.1z"/>
+            </svg>
+            <span>Google Pay</span>
+          </button>
+
+          <div id="paypalButtonContainer" role="region" aria-label="Paiement PayPal"></div>
+        </div>
+
+        <p class="cart-drawer__secure" role="note">
+          <span aria-hidden="true">&#128274;</span> Paiement 100% sécuris&eacute;
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer__inner container">
+      <div class="footer__brand">
+        <span class="footer__logo" aria-hidden="true">&#9749;</span>
+        <p class="footer__tagline">Café France &mdash; Torréfaction artisanale depuis 2020</p>
+      </div>
+      <nav class="footer__nav" aria-label="Liens utiles">
+        <ul class="footer__links">
+          <li><a href="#">Livraison</a></li>
+          <li><a href="#">Retours</a></li>
+          <li><a href="#">CGV</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <template id="productTemplate">
+    <article class="product-card" role="listitem">
+      <div class="product-card__image-wrap">
+        <img class="product-card__image" src="" alt="" loading="lazy">
+      </div>
+      <div class="product-card__body">
+        <h3 class="product-card__name"></h3>
+        <p class="product-card__origin"></p>
+        <p class="product-card__desc"></p>
+        <p class="product-card__price"></p>
+        <label class="product-card__qty-label">
+          Quantité
+          <select class="product-card__qty" aria-label="Quantité"></select>
+        </label>
+        <button class="btn btn--primary product-card__add" type="button">Ajouter au panier</button>
+      </div>
+    </article>
+  </template>
+
+  <template id="cartItemTemplate">
+    <li class="cart-item" role="listitem">
+      <div class="cart-item__info">
+        <span class="cart-item__name"></span>
+        <span class="cart-item__details"></span>
+      </div>
+      <div class="cart-item__controls">
+        <button class="cart-item__qty-btn cart-item__qty-btn--minus" aria-label="Réduire la quantité">&minus;</button>
+        <span class="cart-item__qty" aria-live="polite"></span>
+        <button class="cart-item__qty-btn cart-item__qty-btn--plus" aria-label="Augmenter la quantité">+</button>
+        <span class="cart-item__line-total"></span>
+        <button class="cart-item__remove" aria-label="Retirer du panier">&times;</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
